@@ -1,0 +1,222 @@
+{
+  "codeforge_version": "0.1.0",
+  "started_at": "2026-11-30T02:18:57.670561+00:00",
+  "status": "completed",
+  "tasks": [
+    {
+      "task_id": "enable-dry-run-state-tracking-for-commands-770a03",
+      "title": "Enable dry-run state tracking for commands",
+      "archetype": "state_machine",
+      "status": "valid",
+      "score": 97.7,
+      "gates": [
+        {
+          "gate": "baseline",
+          "status": "passed",
+          "summary": "2628 original tests pass consistently across 3 runs"
+        },
+        {
+          "gate": "positive_control",
+          "status": "passed",
+          "summary": "9/9 feature tests pass with the reference"
+        },
+        {
+          "gate": "negative_control",
+          "status": "passed",
+          "summary": "9/9 feature tests fail on the original code (module import fails: the contract does not exist yet)"
+        },
+        {
+          "gate": "regression",
+          "status": "passed",
+          "summary": "2628/2628 original tests still pass with the reference"
+        },
+        {
+          "gate": "stability",
+          "status": "passed",
+          "summary": "3/3 reference runs identical"
+        },
+        {
+          "gate": "independence",
+          "status": "passed",
+          "summary": "5/5 acceptance criteria traced to tests; 0 error(s), 0 warning(s)"
+        },
+        {
+          "gate": "mutation",
+          "status": "passed",
+          "summary": "mutation score 69% (11/16 killed, threshold 60%)"
+        },
+        {
+          "gate": "semantic_mutants",
+          "status": "passed",
+          "summary": "4/4 plausible wrong implementations caught"
+        },
+        {
+          "gate": "leakage",
+          "status": "passed",
+          "summary": "no leakage or shortcut found"
+        },
+        {
+          "gate": "harbor_lint",
+          "status": "passed",
+          "summary": "harbor lint: no findings"
+        },
+        {
+          "gate": "harbor_oracle",
+          "status": "passed",
+          "summary": "oracle reward 1.0"
+        },
+        {
+          "gate": "harbor_nop",
+          "status": "passed",
+          "summary": "nop (no changes) reward 0.0"
+        }
+      ],
+      "reasons": [],
+      "task_dir": "C:\\Users\\Project\\Innodata AI Hackathon\\generated_tasks\\click\\enable-dry-run-state-tracking-for-commands-770a03",
+      "error": null
+    },
+    {
+      "task_id": "interactive-confirmation-for-sensitive-options-219286",
+      "title": "Interactive confirmation for sensitive options",
+      "archetype": "component_interaction",
+      "status": "valid",
+      "score": 98.1,
+      "gates": [
+        {
+          "gate": "baseline",
+          "status": "passed",
+          "summary": "2628 original tests pass consistently across 3 runs"
+        },
+        {
+          "gate": "positive_control",
+          "status": "passed",
+          "summary": "8/8 feature tests pass with the reference"
+        },
+        {
+          "gate": "negative_control",
+          "status": "passed",
+          "summary": "8/8 feature tests fail on the original code"
+        },
+        {
+          "gate": "regression",
+          "status": "passed",
+          "summary": "2628/2628 original tests still pass with the reference"
+        },
+        {
+          "gate": "stability",
+          "status": "passed",
+          "summary": "3/3 reference runs identical"
+        },
+        {
+          "gate": "independence",
+          "status": "passed",
+          "summary": "6/6 acceptance criteria traced to tests; 0 error(s), 0 warning(s)"
+        },
+        {
+          "gate": "mutation",
+          "status": "passed",
+          "summary": "mutation score 100% (8/8 killed, threshold 60%)"
+        },
+        {
+          "gate": "semantic_mutants",
+          "status": "warning",
+          "summary": "3/4 plausible wrong implementations caught"
+        },
+        {
+          "gate": "leakage",
+          "status": "passed",
+          "summary": "no leakage or shortcut found"
+        },
+        {
+          "gate": "harbor_lint",
+          "status": "passed",
+          "summary": "harbor lint: no findings"
+        },
+        {
+          "gate": "harbor_oracle",
+          "status": "passed",
+          "summary": "oracle reward 1.0"
+        },
+        {
+          "gate": "harbor_nop",
+          "status": "passed",
+          "summary": "nop (no changes) reward 0.0"
+        }
+      ],
+      "reasons": [],
+      "task_dir": "C:\\Users\\Project\\Innodata AI Hackathon\\generated_tasks\\click\\interactive-confirmation-for-sensitive-options-219286",
+      "error": null
+    }
+  ],
+  "accepted": 2,
+  "rejected": 0,
+  "run_id": "20261130-021905-click",
+  "repository": {
+    "name": "click",
+    "url": "https://github.com/pallets/click",
+    "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "language": "python",
+    "framework": "click",
+    "test_framework": "pytest"
+  },
+  "variation": {
+    "tasks": 2,
+    "distinct_archetypes": 2,
+    "archetypes": [
+      "component_interaction",
+      "state_machine"
+    ],
+    "mean_pairwise_similarity": 0.0754,
+    "max_pairwise_similarity": 0.0754,
+    "diversity_score": 0.9246,
+    "pairs": [
+      {
+        "a": "Enable dry-run state tracking for commands",
+        "b": "Interactive confirmation for sensitive options",
+        "similarity": 0.0754
+      }
+    ]
+  },
+  "discrimination_matrix": {
+    "tasks": [
+      "enable-dry-run-state-tracking-for-commands-770a03",
+      "interactive-confirmation-for-sensitive-options-219286"
+    ],
+    "cells": [
+      [
+        "pass",
+        "fail"
+      ],
+      [
+        "fail",
+        "pass"
+      ]
+    ],
+    "diagonal_all_pass": true,
+    "off_diagonal_fail": 2,
+    "off_diagonal_total": 2,
+    "discrimination_rate": 1.0
+  },
+  "finished_at": "2026-11-30T02:34:17.614304+00:00",
+  "llm_usage": {
+    "calls": 15,
+    "cached_calls": 0,
+    "prompt_tokens": 819789,
+    "completion_tokens": 60001,
+    "by_purpose": {
+      "feature_discovery": 1,
+      "task_spec": 2,
+      "feature_tests": 2,
+      "reference": 2,
+      "reference#retry1": 1,
+      "reference#retry2": 1,
+      "feature_tests_repair": 3,
+      "semantic_mutants": 2,
+      "reference_repair": 1
+    },
+    "models": [
+      "gemini/gemini-3.1-flash-lite",
+      "gemini/gemini-3.5-flash-lite"
+    ]
+  }
+}

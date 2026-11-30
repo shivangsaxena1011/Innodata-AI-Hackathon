@@ -1,0 +1,43 @@
+schema_version = "1.4"
+source = "codeforge-ai 0.1.0"
+artifacts = [{ source = "/app", exclude = ["__pycache__", ".pytest_cache", "*.pyc", "*.egg-info"] }]
+
+[task]
+name = "codeforge/enable-dry-run-state-tracking-for-commands-770a03"
+version = "1.0.0"
+description = "Introduce a standardized '--dry-run' command line option mechanism that automatically manages execution state across command hierarchies."
+authors = [{ name = "Team TECH TITAN: Shivang Saxena, Rani Malviya" }]
+keywords = ["codeforge", "feature-development", "state_machine", "python"]
+
+[metadata]
+author_name = "Team TECH TITAN"
+author_email = "unknown"
+difficulty = "medium"
+category = "software_engineering"
+tags = ["feature-development", "state_machine", "python"]
+expert_time_estimate_min = 180.0
+junior_time_estimate_min = 360.0
+repository_name = "click"
+repository_url = "https://github.com/pallets/click"
+starting_commit_sha = "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+language = "python"
+test_framework = "pytest"
+archetype = "state_machine"
+codeforge_version = "0.1.0"
+validity_score = 97.7
+validation_status = "valid"
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 2
+memory_mb = 4096

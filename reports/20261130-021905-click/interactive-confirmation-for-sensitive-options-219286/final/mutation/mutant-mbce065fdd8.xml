@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.037" timestamp="2026-11-30T02:31:41.713607+00:00" hostname="d9e3c977ff1c"><testcase classname="tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286" name="test_confirm_on_set_triggers_prompt_and_proceeds_on_yes" time="0.001" /><testcase classname="tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286" name="test_confirm_on_set_aborts_on_no" time="0.001"><failure message="assert 0 != 0&#10; +  where 0 = &lt;Result okay&gt;.exit_code">def test_confirm_on_set_aborts_on_no():
+        """AC2: Answering 'n' causes the command to abort."""
+        runner = CliRunner()
+    
+        @click.command()
+        @click.option("--delete", is_flag=True, confirm_on_set=True)
+        def cli(delete):
+            click.echo("Deleted!")
+    
+        # Provide input 'n' for confirmation
+        result = runner.invoke(cli, ["--delete"], input="n\n")
+        # Click aborts with Exit code 1 (or Abort exception handled by main)
+        # The standard behavior for abort in click is usually exit code 1.
+&gt;       assert result.exit_code != 0
+E       assert 0 != 0
+E        +  where 0 = &lt;Result okay&gt;.exit_code
+
+tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py:33: AssertionError</failure></testcase></testsuite></testsuites>

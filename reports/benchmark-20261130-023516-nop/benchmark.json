@@ -1,0 +1,117 @@
+{
+  "generated_at": "2026-11-30T02:36:38.431609+00:00",
+  "agent": "nop",
+  "tasks": 2,
+  "trials": 2,
+  "solved": 0,
+  "unsolved": 2,
+  "quota_errors": 0,
+  "errors": 0,
+  "pass_rate": 0.0,
+  "note": "pass_rate counts only trials the verifier graded; quota and infrastructure errors are listed separately. Oracle validation is in each task_manifest.json.",
+  "results": [
+    {
+      "task_id": "enable-dry-run-state-tracking-for-commands-770a03",
+      "title": "Enable dry-run state tracking for commands",
+      "archetype": "state_machine",
+      "starting_commit_sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "agent": "nop",
+      "model": null,
+      "attempts": 1,
+      "solved": 0,
+      "valid_trials": 1,
+      "pass_rate": 0.0,
+      "trials": [
+        {
+          "attempt": 1,
+          "model": null,
+          "outcome": "unsolved",
+          "reward": 0.0,
+          "rewards": {
+            "reward": 0.0,
+            "feature_pass_rate": 0.0,
+            "regression_pass_rate": 1.0
+          },
+          "exception": null,
+          "duration_sec": 40.0,
+          "agent_seconds": 0.0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cost_usd": null,
+          "model_info": null,
+          "verifier": {
+            "rewards": {
+              "reward": 0.0,
+              "feature_pass_rate": 0.0,
+              "regression_pass_rate": 1.0
+            },
+            "feature_not_passed": [
+              "tests.test_codeforge_enable_dry_run_state_tracking_for_commands_770a03::test_ctx_invoke_propagation",
+              "tests.test_codeforge_enable_dry_run_state_tracking_for_commands_770a03::test_default_is_not_dry_run",
+              "tests.test_codeforge_enable_dry_run_state_tracking_for_commands_770a03::test_disable_dry_run",
+              "tests.test_codeforge_enable_dry_run_state_tracking_for_commands_770a03::test_dry_run_help_output",
+              "tests.test_codeforge_enable_dry_run_state_tracking_for_commands_770a03::test_dry_run_traversal_upwards",
+              "tests.test_codeforge_enable_dry_run_state_tracking_for_commands_770a03::test_enable_dry_run",
+              "tests.test_codeforge_enable_dry_run_state_tracking_for_commands_770a03::test_subcommand_inherits_dry_run",
+              "tests.test_codeforge_enable_dry_run_state_tracking_for_commands_770a03::test_subcommand_inherits_no_dry_run_default",
+              "tests.test_codeforge_enable_dry_run_state_tracking_for_commands_770a03::test_subcommand_overrides_dry_run"
+            ],
+            "regression_not_passed": []
+          },
+          "job_dir": "C:\\Users\\Project\\Innodata AI Hackathon\\workspace\\hj\\nop-fa4889b2"
+        }
+      ]
+    },
+    {
+      "task_id": "interactive-confirmation-for-sensitive-options-219286",
+      "title": "Interactive confirmation for sensitive options",
+      "archetype": "component_interaction",
+      "starting_commit_sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "agent": "nop",
+      "model": null,
+      "attempts": 1,
+      "solved": 0,
+      "valid_trials": 1,
+      "pass_rate": 0.0,
+      "trials": [
+        {
+          "attempt": 1,
+          "model": null,
+          "outcome": "unsolved",
+          "reward": 0.0,
+          "rewards": {
+            "reward": 0.0,
+            "feature_pass_rate": 0.0,
+            "regression_pass_rate": 1.0
+          },
+          "exception": null,
+          "duration_sec": 41.6,
+          "agent_seconds": 0.0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cost_usd": null,
+          "model_info": null,
+          "verifier": {
+            "rewards": {
+              "reward": 0.0,
+              "feature_pass_rate": 0.0,
+              "regression_pass_rate": 1.0
+            },
+            "feature_not_passed": [
+              "tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286::test_confirm_on_set_aborts_on_no",
+              "tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286::test_confirm_on_set_handles_eof_as_abort",
+              "tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286::test_confirm_on_set_not_triggered_if_option_absent",
+              "tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286::test_confirm_on_set_not_triggered_on_default",
+              "tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286::test_confirm_on_set_triggers_prompt_and_proceeds_on_yes",
+              "tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286::test_confirm_on_set_uses_termui_confirm",
+              "tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286::test_confirm_on_set_works_with_value_options",
+              "tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286::test_option_init_accepts_confirm_on_set"
+            ],
+            "regression_not_passed": []
+          },
+          "job_dir": "C:\\Users\\Project\\Innodata AI Hackathon\\workspace\\hj\\nop-b840e801"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.036" timestamp="2026-11-30T02:32:36.383335+00:00" hostname="540804ea51ef"><testcase classname="tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286" name="test_option_init_accepts_confirm_on_set" time="0.001"><failure message="assert True is False&#10; +  where True = &lt;Option keep&gt;.confirm_on_set">def test_option_init_accepts_confirm_on_set():
+        """Requirement: Modify 'click.Option.__init__' to accept a 'confirm_on_set' boolean parameter."""
+        opt = click.Option(["--delete"], confirm_on_set=True)
+        assert opt.confirm_on_set is True
+    
+        opt_default = click.Option(["--keep"])
+&gt;       assert opt_default.confirm_on_set is False
+E       assert True is False
+E        +  where True = &lt;Option keep&gt;.confirm_on_set
+
+tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py:11: AssertionError</failure></testcase></testsuite></testsuites>

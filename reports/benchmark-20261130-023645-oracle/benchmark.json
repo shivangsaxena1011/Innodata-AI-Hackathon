@@ -1,0 +1,98 @@
+{
+  "generated_at": "2026-11-30T02:38:10.299494+00:00",
+  "agent": "oracle",
+  "tasks": 2,
+  "trials": 2,
+  "solved": 2,
+  "unsolved": 0,
+  "quota_errors": 0,
+  "errors": 0,
+  "pass_rate": 1.0,
+  "note": "pass_rate counts only trials the verifier graded; quota and infrastructure errors are listed separately. Oracle validation is in each task_manifest.json.",
+  "results": [
+    {
+      "task_id": "enable-dry-run-state-tracking-for-commands-770a03",
+      "title": "Enable dry-run state tracking for commands",
+      "archetype": "state_machine",
+      "starting_commit_sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "agent": "oracle",
+      "model": null,
+      "attempts": 1,
+      "solved": 1,
+      "valid_trials": 1,
+      "pass_rate": 1.0,
+      "trials": [
+        {
+          "attempt": 1,
+          "model": null,
+          "outcome": "solved",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0,
+            "feature_pass_rate": 1.0,
+            "regression_pass_rate": 1.0
+          },
+          "exception": null,
+          "duration_sec": 42.0,
+          "agent_seconds": 1.2,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cost_usd": null,
+          "model_info": null,
+          "verifier": {
+            "rewards": {
+              "reward": 1.0,
+              "feature_pass_rate": 1.0,
+              "regression_pass_rate": 1.0
+            },
+            "feature_not_passed": [],
+            "regression_not_passed": []
+          },
+          "job_dir": "C:\\Users\\Project\\Innodata AI Hackathon\\workspace\\hj\\oracle-cf9f3069"
+        }
+      ]
+    },
+    {
+      "task_id": "interactive-confirmation-for-sensitive-options-219286",
+      "title": "Interactive confirmation for sensitive options",
+      "archetype": "component_interaction",
+      "starting_commit_sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "agent": "oracle",
+      "model": null,
+      "attempts": 1,
+      "solved": 1,
+      "valid_trials": 1,
+      "pass_rate": 1.0,
+      "trials": [
+        {
+          "attempt": 1,
+          "model": null,
+          "outcome": "solved",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0,
+            "feature_pass_rate": 1.0,
+            "regression_pass_rate": 1.0
+          },
+          "exception": null,
+          "duration_sec": 42.3,
+          "agent_seconds": 1.1,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cost_usd": null,
+          "model_info": null,
+          "verifier": {
+            "rewards": {
+              "reward": 1.0,
+              "feature_pass_rate": 1.0,
+              "regression_pass_rate": 1.0
+            },
+            "feature_not_passed": [],
+            "regression_not_passed": []
+          },
+          "job_dir": "C:\\Users\\Project\\Innodata AI Hackathon\\workspace\\hj\\oracle-ac8be0d5"
+        }
+      ]
+    }
+  ]
+}

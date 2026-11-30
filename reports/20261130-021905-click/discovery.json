@@ -1,0 +1,287 @@
+{
+  "candidates": [
+    {
+      "candidate": {
+        "feature_id": "enable-dry-run-state-tracking-for-commands-770a03",
+        "title": "Enable dry-run state tracking for commands",
+        "archetype": "state_machine",
+        "problem_statement": "Developers often implement a --dry-run flag, but logic to check this state is scattered throughout the application code. It would be better if the Context object had a first-class notion of 'dry run' state that commands can query directly, allowing for consistent behavior across complex command trees.",
+        "requirements": [
+          "Add a 'dry_run' boolean property to the 'Context' class.",
+          "Implement a decorator '@dry_run_supported' that automatically adds a '--dry-run/--no-dry-run' flag to the command and sets the context state.",
+          "The context's 'dry_run' property should be accessible to all nested commands via the context inheritance mechanism."
+        ],
+        "acceptance_criteria": [
+          "Calling a command with --dry-run sets 'ctx.is_dry_run' to True.",
+          "Subcommands triggered from that context inherit the True value of 'is_dry_run'.",
+          "The 'is_dry_run' property returns False by default."
+        ],
+        "complexity": "medium",
+        "affected_modules": [
+          "src/click/core.py",
+          "src/click/decorators.py"
+        ],
+        "existing_behaviour": "Currently, dry-run is handled manually by each developer via standard boolean options in their own command functions.",
+        "edge_cases": [
+          "Dry run explicitly disabled in nested commands",
+          "Interaction with 'invoke' when calling sub-commands"
+        ],
+        "contract": [
+          {
+            "kind": "method",
+            "module": "click.core",
+            "name": "is_dry_run",
+            "signature": "def is_dry_run(self) -> bool",
+            "behaviour": "Returns true if the current command execution context or any parent context has requested a dry run."
+          },
+          {
+            "kind": "function",
+            "module": "click.decorators",
+            "name": "dry_run_option",
+            "signature": "def dry_run_option(f: T) -> T",
+            "behaviour": "Decorator that adds a standard --dry-run flag to a command, enabling automatic state tracking."
+          }
+        ],
+        "novelty_score": 1.0,
+        "rejection_reason": null
+      },
+      "score": 5.4,
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "candidate": {
+        "feature_id": "interactive-confirmation-for-sensitive-options-219286",
+        "title": "Interactive confirmation for sensitive options",
+        "archetype": "component_interaction",
+        "problem_statement": "Preventing accidental execution of destructive operations (like --delete-all) often requires writing custom logic inside command callbacks. It would be safer if Click could interact with the terminal and the parameter definition directly to require a prompt before a specific flag is accepted.",
+        "requirements": [
+          "Add a 'confirm_on_set' attribute to the 'Option' class.",
+          "If 'confirm_on_set' is True, when the option is provided on the command line, the system triggers a confirmation prompt ('Are you sure?') before processing continues.",
+          "This must integrate with the existing 'prompt' logic in 'termui.py'."
+        ],
+        "acceptance_criteria": [
+          "Adding 'confirm_on_set=True' to an option makes the CLI prompt the user when that option is used.",
+          "If the user rejects the prompt, the command execution stops immediately.",
+          "Works correctly with boolean flags as well as value-taking options."
+        ],
+        "complexity": "medium",
+        "affected_modules": [
+          "src/click/core.py",
+          "src/click/termui.py"
+        ],
+        "existing_behaviour": "Click supports prompting for missing values, but not confirming the *selection* of an existing option.",
+        "edge_cases": [
+          "Non-interactive environments (should abort or ignore)",
+          "The option is not provided (should not prompt)"
+        ],
+        "contract": [
+          {
+            "kind": "method",
+            "module": "click.core",
+            "name": "get_confirmation_prompt",
+            "signature": "def get_confirmation_prompt(self, ctx: Context) -> bool",
+            "behaviour": "Triggered when an option with confirmation enabled is parsed; returns True if the user confirmed."
+          }
+        ],
+        "novelty_score": 0.9246,
+        "rejection_reason": null
+      },
+      "score": 5.325,
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "candidate": {
+        "feature_id": "strict-schema-validation-for-command-arguments-942f7a",
+        "title": "Strict schema validation for command arguments",
+        "archetype": "error_handling",
+        "problem_statement": "Users want to define complex constraints on positional arguments (e.g., 'must be even', 'must not exceed length 10') without subclassing complex types. A 'Validator' interface would allow reusing simple lambda-based rules.",
+        "requirements": [
+          "Create a 'Constraint' interface.",
+          "Allow attaching a list of 'Constraint' objects to any 'Parameter'.",
+          "If a constraint fails, raise a new 'ConstraintViolation' exception that includes the specific failure reason."
+        ],
+        "acceptance_criteria": [
+          "Validation logic defined as a constraint is executed after the type conversion but before the callback is invoked.",
+          "Multiple constraints can be attached to one parameter.",
+          "Failing a constraint raises 'ConstraintViolation' with the custom error message defined in the constraint."
+        ],
+        "complexity": "medium",
+        "affected_modules": [
+          "src/click/core.py",
+          "src/click/exceptions.py"
+        ],
+        "existing_behaviour": "Click currently only validates type conversion, not post-conversion value constraints.",
+        "edge_cases": [
+          "Constraint failing on optional parameters that aren't set",
+          "Constraints that rely on other parameters being present"
+        ],
+        "contract": [
+          {
+            "kind": "exception",
+            "module": "click.exceptions",
+            "name": "ConstraintViolation",
+            "signature": "class ConstraintViolation(ClickException)",
+            "behaviour": "Exception raised when a parameter fails a registered constraint rule."
+          },
+          {
+            "kind": "class",
+            "module": "click.core",
+            "name": "ParameterConstraint",
+            "signature": "class ParameterConstraint(abc.ABC)",
+            "behaviour": "Abstract base class for defining reusable parameter validation logic."
+          }
+        ],
+        "novelty_score": 0.9295,
+        "rejection_reason": "lower ranked than the selected candidates"
+      },
+      "score": 5.33,
+      "accepted": false,
+      "reason": "lower ranked than the selected candidates"
+    },
+    {
+      "candidate": {
+        "feature_id": "add-strict-environment-variable-prefix-enforceme-ed210b",
+        "title": "Add strict environment variable prefix enforcement",
+        "archetype": "business_rule",
+        "problem_statement": "Users often want to ensure that all environment variables associated with a CLI command follow a specific naming convention (e.g., all must start with 'APP_') to avoid collisions with system variables. Currently, Click allows arbitrary environment variable names via the 'envvar' parameter, requiring manual verification.",
+        "requirements": [
+          "Introduce a context setting or attribute 'envvar_prefix' that, if set, forces all options with an 'envvar' parameter to be checked against this prefix.",
+          "If a command's 'envvar_prefix' is set, any option using an 'envvar' that does not start with that prefix must raise a specific new exception 'InvalidEnvVarPrefix'.",
+          "This validation should happen during the parsing phase of the command."
+        ],
+        "acceptance_criteria": [
+          "A command defined with `envvar_prefix='TEST_'` raises 'InvalidEnvVarPrefix' if an option specifies `envvar='PROD_VAR'`.",
+          "The exception message should clearly state which option failed validation and the expected prefix."
+        ],
+        "complexity": "medium",
+        "affected_modules": [
+          "src/click/core.py",
+          "src/click/exceptions.py"
+        ],
+        "existing_behaviour": "Click currently accepts any string provided to the 'envvar' parameter of an Option without validating its prefix or format.",
+        "edge_cases": [
+          "Prefix is empty string (should pass all)",
+          "Option has no envvar defined (should be ignored)",
+          "Multiple prefixes allowed?"
+        ],
+        "contract": [
+          {
+            "kind": "exception",
+            "module": "click.exceptions",
+            "name": "InvalidEnvVarPrefix",
+            "signature": "class InvalidEnvVarPrefix(ClickException)",
+            "behaviour": "Exception raised when an environment variable name does not match the configured mandatory prefix."
+          },
+          {
+            "kind": "method",
+            "module": "click.core",
+            "name": "set_envvar_prefix",
+            "signature": "def set_envvar_prefix(self, prefix: str) -> None",
+            "behaviour": "Configures the prefix requirement for all options in this command or group."
+          }
+        ],
+        "novelty_score": 0.9193,
+        "rejection_reason": "lower ranked than the selected candidates"
+      },
+      "score": 4.719,
+      "accepted": false,
+      "reason": "lower ranked than the selected candidates"
+    },
+    {
+      "candidate": {
+        "feature_id": "add-structured-command-discovery-report-ceba26",
+        "title": "Add structured command discovery report",
+        "archetype": "query_aggregation",
+        "problem_statement": "When a CLI has hundreds of subcommands, debugging which commands are available where and their parameter metadata is difficult. There is no existing way to export a machine-readable summary of the entire command tree.",
+        "requirements": [
+          "Add a method to the 'Command' (or 'Group') class to generate a recursive manifest of all subcommands.",
+          "The manifest must include the command name, usage string, and a list of all parameters (names and types).",
+          "Output the manifest as a nested dictionary structure."
+        ],
+        "acceptance_criteria": [
+          "Calling 'get_command_manifest()' on a top-level group returns a dict with all nested group and command information.",
+          "The output dictionary structure should match: { 'name': str, 'params': list, 'subcommands': dict }."
+        ],
+        "complexity": "medium",
+        "affected_modules": [
+          "src/click/core.py"
+        ],
+        "existing_behaviour": "Help formatting exists, but it's designed for human reading (text), not for programmatic analysis of the command structure.",
+        "edge_cases": [
+          "Circular command references (not possible in standard Click, but good to check)",
+          "Groups with empty subcommand lists"
+        ],
+        "contract": [
+          {
+            "kind": "method",
+            "module": "click.core",
+            "name": "get_command_manifest",
+            "signature": "def get_command_manifest(self) -> dict[str, t.Any]",
+            "behaviour": "Generates a structured recursive dictionary of the command tree, including parameters and subcommand metadata."
+          }
+        ],
+        "novelty_score": 0.9175,
+        "rejection_reason": "lower ranked than the selected candidates"
+      },
+      "score": 4.717,
+      "accepted": false,
+      "reason": "lower ranked than the selected candidates"
+    },
+    {
+      "candidate": {
+        "feature_id": "pluggable-parameter-post-processing-policy-bfb492",
+        "title": "Pluggable parameter post-processing policy",
+        "archetype": "configuration_policy",
+        "problem_statement": "Users sometimes need to enforce global formatting or sanitization on specific argument types (e.g., forcing all string arguments to be lowercase or normalized unicode). Currently, this requires custom types for every parameter.",
+        "requirements": [
+          "Introduce a 'ParamProcessor' protocol/class that can be registered with a context.",
+          "When a parameter is processed, if a global 'ParamProcessor' is registered, invoke it on the value before assigning it to the context.",
+          "Allow registering multiple processors that run in sequence."
+        ],
+        "acceptance_criteria": [
+          "A registered processor for 'str' types successfully lowercases input values globally across the CLI.",
+          "Multiple processors can be registered and are executed in the order of registration."
+        ],
+        "complexity": "hard",
+        "affected_modules": [
+          "src/click/core.py",
+          "src/click/types.py"
+        ],
+        "existing_behaviour": "Parameter processing is strictly handled by the 'ParamType.convert' method, which is specific to each instance.",
+        "edge_cases": [
+          "Processor modifying type of the value",
+          "Processor raising exceptions during processing"
+        ],
+        "contract": [
+          {
+            "kind": "class",
+            "module": "click.core",
+            "name": "ParamProcessor",
+            "signature": "class ParamProcessor(abc.ABC)",
+            "behaviour": "Abstract base class for creating plugins that modify or validate values during the parsing of parameters."
+          },
+          {
+            "kind": "method",
+            "module": "click.core",
+            "name": "register_processor",
+            "signature": "def register_processor(self, processor: ParamProcessor) -> None",
+            "behaviour": "Registers a new global parameter processor to the command context."
+          }
+        ],
+        "novelty_score": 0.9273,
+        "rejection_reason": "lower ranked than the selected candidates"
+      },
+      "score": 4.527,
+      "accepted": false,
+      "reason": "lower ranked than the selected candidates"
+    }
+  ],
+  "llm": [
+    {
+      "model": "gemini/gemini-3.1-flash-lite",
+      "cached": false
+    }
+  ]
+}

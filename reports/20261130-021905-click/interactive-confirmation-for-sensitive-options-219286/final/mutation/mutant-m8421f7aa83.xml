@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.043" timestamp="2026-11-30T02:31:42.374875+00:00" hostname="d9e3c977ff1c"><testcase classname="tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286" name="test_confirm_on_set_triggers_prompt_and_proceeds_on_yes" time="0.002"><failure message="AssertionError: assert 'Are you sure' in 'Deleted!\n'&#10; +  where 'Deleted!\n' = &lt;Result okay&gt;.output">def test_confirm_on_set_triggers_prompt_and_proceeds_on_yes():
+        """AC1, AC3: Providing option with confirm_on_set=True triggers confirmation and proceeds on 'y'."""
+        runner = CliRunner()
+    
+        @click.command()
+        @click.option("--delete", is_flag=True, confirm_on_set=True)
+        def cli(delete):
+            click.echo("Deleted!")
+    
+        # Provide input 'y' for confirmation
+        result = runner.invoke(cli, ["--delete"], input="y\n")
+        assert result.exit_code == 0
+        assert "Deleted!" in result.output
+&gt;       assert "Are you sure" in result.output
+E       AssertionError: assert 'Are you sure' in 'Deleted!\n'
+E        +  where 'Deleted!\n' = &lt;Result okay&gt;.output
+
+tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py:18: AssertionError</failure></testcase></testsuite></testsuites>

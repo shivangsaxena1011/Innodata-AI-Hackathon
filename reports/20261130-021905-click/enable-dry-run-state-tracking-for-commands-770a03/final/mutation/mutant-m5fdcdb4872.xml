@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.035" timestamp="2026-11-30T02:26:04.382365+00:00" hostname="b4ac9d7b1aec"><testcase classname="tests.test_codeforge_enable_dry_run_state_tracking_for_commands_770a03" name="test_dry_run_help_output" time="0.002" /><testcase classname="tests.test_codeforge_enable_dry_run_state_tracking_for_commands_770a03" name="test_default_is_not_dry_run" time="0.001"><failure message="assert 1 == 0&#10; +  where 1 = &lt;Result TypeError(&quot;test_default_is_not_dry_run.&lt;locals&gt;.cli() got an unexpected keyword argument 'dry_run'&quot;)&gt;.exit_code">def test_default_is_not_dry_run():
+        @click.command()
+        @dry_run_option()
+        @click.pass_context
+        def cli(ctx):
+            assert ctx.is_dry_run() is False
+            click.echo(f"dry_run={ctx.is_dry_run()}")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli)
+&gt;       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = &lt;Result TypeError("test_default_is_not_dry_run.&lt;locals&gt;.cli() got an unexpected keyword argument 'dry_run'")&gt;.exit_code
+
+tests/test_codeforge_enable_dry_run_state_tracking_for_commands_770a03.py:27: AssertionError</failure></testcase></testsuite></testsuites>

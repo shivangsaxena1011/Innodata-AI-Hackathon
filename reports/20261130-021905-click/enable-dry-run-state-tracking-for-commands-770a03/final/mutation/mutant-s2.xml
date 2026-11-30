@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.076" timestamp="2026-11-30T02:26:08.085041+00:00" hostname="b4ac9d7b1aec"><testcase classname="tests.test_codeforge_enable_dry_run_state_tracking_for_commands_770a03" name="test_dry_run_help_output" time="0.001"><failure message="TypeError: Secondary flag is not valid for non-boolean flag.">def test_dry_run_help_output():
+        @click.command()
+&gt;       @dry_run_option()
+
+tests/test_codeforge_enable_dry_run_state_tracking_for_commands_770a03.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:385: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+src/click/core.py:3224: in __init__
+    self._validate(prompt, deprecated)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Option dry_run&gt;, prompt = False, deprecated = False
+
+    def _validate(self, prompt: bool | str, deprecated: bool | str) -&gt; None:
+        """Raise :class:`TypeError` / :class:`ValueError` on illegal kwarg combinations.
+    
+        Called once, after every other attribute has been assigned, so each check can
+        read the final state.
+        """
+        if not __debug__:
+            return
+        if deprecated and prompt:
+            raise ValueError("`deprecated` options cannot use `prompt`.")
+        if self.nargs == -1:
+            raise TypeError("nargs=-1 is not supported for options.")
+        if not self.is_bool_flag and self.secondary_opts:
+&gt;           raise TypeError("Secondary flag is not valid for non-boolean flag.")
+E           TypeError: Secondary flag is not valid for non-boolean flag.
+
+src/click/core.py:3357: TypeError</failure></testcase></testsuite></testsuites>

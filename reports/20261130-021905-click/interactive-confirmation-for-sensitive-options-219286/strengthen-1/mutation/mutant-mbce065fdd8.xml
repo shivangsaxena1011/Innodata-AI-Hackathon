@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="0.041" timestamp="2026-11-30T02:32:34.634901+00:00" hostname="540804ea51ef"><testcase classname="tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286" name="test_option_init_accepts_confirm_on_set" time="0.000" /><testcase classname="tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286" name="test_confirm_on_set_triggers_prompt_and_proceeds_on_yes" time="0.001" /><testcase classname="tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286" name="test_confirm_on_set_aborts_on_no" time="0.001"><failure message="assert 0 != 0&#10; +  where 0 = &lt;Result okay&gt;.exit_code">def test_confirm_on_set_aborts_on_no():
+        """AC2, AC5: Answering 'n' causes the command to abort. Must not run command logic."""
+        runner = CliRunner()
+    
+        @click.command()
+        @click.option("--delete", is_flag=True, confirm_on_set=True)
+        def cli(delete):
+            click.echo("Deleted!")
+    
+        result = runner.invoke(cli, ["--delete"], input="n\n")
+        # Requirement: Command must stop execution immediately.
+        # The previous mutant failed this by just returning from the handler without calling abort.
+&gt;       assert result.exit_code != 0
+E       assert 0 != 0
+E        +  where 0 = &lt;Result okay&gt;.exit_code
+
+tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py:39: AssertionError</failure></testcase></testsuite></testsuites>

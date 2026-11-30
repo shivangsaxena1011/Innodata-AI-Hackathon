@@ -1,0 +1,20 @@
+F
+=================================== FAILURES ===================================
+___________________ test_option_init_accepts_confirm_on_set ____________________
+
+    def test_option_init_accepts_confirm_on_set():
+        """Requirement: Modify 'click.Option.__init__' to accept a 'confirm_on_set' boolean parameter."""
+        opt = click.Option(["--delete"], confirm_on_set=True)
+        assert opt.confirm_on_set is True
+    
+        opt_default = click.Option(["--keep"])
+>       assert opt_default.confirm_on_set is False
+E       assert True is False
+E        +  where True = <Option keep>.confirm_on_set
+
+tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py:11: AssertionError
+-------------- generated xml file: /cf/out/mutant-m3c24eacef8.xml --------------
+=========================== short test summary info ============================
+FAILED tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py::test_option_init_accepts_confirm_on_set
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.03s

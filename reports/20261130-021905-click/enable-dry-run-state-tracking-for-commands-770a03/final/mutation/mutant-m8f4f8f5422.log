@@ -1,0 +1,15 @@
+F
+=================================== FAILURES ===================================
+___________________________ test_dry_run_help_output ___________________________
+
+    def test_dry_run_help_output():
+        @click.command()
+>       @dry_run_option()
+E       TypeError: 'NoneType' object is not callable
+
+tests/test_codeforge_enable_dry_run_state_tracking_for_commands_770a03.py:8: TypeError
+-------------- generated xml file: /cf/out/mutant-m8f4f8f5422.xml --------------
+=========================== short test summary info ============================
+FAILED tests/test_codeforge_enable_dry_run_state_tracking_for_commands_770a03.py::test_dry_run_help_output
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.03s

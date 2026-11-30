@@ -1,0 +1,65 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -383,7 +383,8 @@
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
+-    ) -> None:
++        dry_run: bool | None = None,
++) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+         #: the :class:`Command` for this context.
+@@ -530,6 +531,9 @@
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        #: The dry-run state for this context.
++        self.dry_run = dry_run
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -842,6 +846,18 @@
+     def abort(self) -> t.NoReturn:
+         """Aborts the script."""
+         raise Abort()
++
++    def is_dry_run(self) -> bool:
++        """Returns True if the current context or any of its parent contexts have
++        explicitly set dry_run to True. Returns False otherwise.
++        """
++        if self.dry_run is not None:
++            return self.dry_run
++
++        if self.parent is not None:
++            return self.parent.is_dry_run()
++
++        return False
+ 
+     def exit(self, code: int = 0) -> t.NoReturn:
+         """Exits the application with a given exit code.
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -343,6 +343,21 @@
+         return f
+ 
+     return decorator
++
++
++def dry_run_option(**attrs: t.Any) -> t.Callable[[FC], FC]:
++    """Decorator that adds '--dry-run/--no-dry-run' flags to a command. The
++    callback for these flags updates the associated context's dry_run state.
++    """
++
++    def callback(ctx: Context, param: Parameter, value: bool) -> None:
++        ctx.dry_run = value
++
++    attrs.setdefault("is_flag", True)
++    attrs.setdefault("callback", callback)
++    attrs.setdefault("expose_value", False)
++    attrs.setdefault("help", "Enable or disable dry-run mode.")
++    return option("--dry-run/--no-dry-run", **attrs)
+ 
+ 
+ def option(

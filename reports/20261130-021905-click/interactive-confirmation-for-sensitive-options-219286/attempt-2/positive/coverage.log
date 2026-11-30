@@ -1,0 +1,6 @@
+/usr/local/lib/python3.13/site-packages/coverage/inorout.py:515: CoverageWarning: --include is ignored because --source is set (include-ignored); see https://coverage.readthedocs.io/en/7.17.3/messages.html#warning-include-ignored
+  self.warn("--include is ignored because --source is set", slug="include-ignored")
+.......                                                                  [100%]
+---------------- generated xml file: /cf/out/coverage_junit.xml ----------------
+7 passed in 0.07s
+Wrote JSON report to /cf/out/coverage.json

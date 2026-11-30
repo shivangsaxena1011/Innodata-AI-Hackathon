@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="8" time="0.308" timestamp="2026-11-30T02:32:14.040402+00:00" hostname="e09ff83631d8"><testcase classname="tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286" name="test_option_init_accepts_confirm_on_set" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'confirm_on_set'">def test_option_init_accepts_confirm_on_set():
+        """Requirement: Modify 'click.Option.__init__' to accept a 'confirm_on_set' boolean parameter."""
+&gt;       opt = click.Option(["--delete"], confirm_on_set=True)
+
+tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d1e58c8d70&gt;
+param_decls = ['--delete'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'confirm_on_set': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'confirm_on_set'
+
+src/click/core.py:3154: TypeError</failure></testcase><testcase classname="tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286" name="test_confirm_on_set_triggers_prompt_and_proceeds_on_yes" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'confirm_on_set'">def test_confirm_on_set_triggers_prompt_and_proceeds_on_yes():
+        """AC1, AC3: Providing option with confirm_on_set=True triggers confirmation and proceeds on 'y'."""
+        runner = CliRunner()
+    
+        @click.command()
+&gt;       @click.option("--delete", is_flag=True, confirm_on_set=True)
+
+tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:370: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d1e58a1d10&gt;
+param_decls = ('--delete',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'confirm_on_set': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'confirm_on_set'
+
+src/click/core.py:3154: TypeError</failure></testcase><testcase classname="tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286" name="test_confirm_on_set_aborts_on_no" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'confirm_on_set'">def test_confirm_on_set_aborts_on_no():
+        """AC2, AC5: Answering 'n' causes the command to abort. Must not run command logic."""
+        runner = CliRunner()
+    
+        @click.command()
+&gt;       @click.option("--delete", is_flag=True, confirm_on_set=True)
+
+tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:370: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d1e58a2fd0&gt;
+param_decls = ('--delete',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'confirm_on_set': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'confirm_on_set'
+
+src/click/core.py:3154: TypeError</failure></testcase><testcase classname="tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286" name="test_confirm_on_set_not_triggered_if_option_absent" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'confirm_on_set'">def test_confirm_on_set_not_triggered_if_option_absent():
+        """AC4: No prompt if option not provided."""
+        runner = CliRunner()
+    
+        @click.command()
+&gt;       @click.option("--delete", is_flag=True, confirm_on_set=True)
+
+tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:370: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d1e58a5220&gt;
+param_decls = ('--delete',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'confirm_on_set': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'confirm_on_set'
+
+src/click/core.py:3154: TypeError</failure></testcase><testcase classname="tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286" name="test_confirm_on_set_not_triggered_on_default" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'confirm_on_set'">def test_confirm_on_set_not_triggered_on_default():
+        """AC4: No prompt if option not provided (uses default value)."""
+        runner = CliRunner()
+    
+        @click.command()
+&gt;       @click.option("--count", default=1, confirm_on_set=True)
+
+tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:370: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d1e58a56e0&gt;
+param_decls = ('--count',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'confirm_on_set': True, 'default': 1}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'confirm_on_set'
+
+src/click/core.py:3154: TypeError</failure></testcase><testcase classname="tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286" name="test_confirm_on_set_works_with_value_options" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'confirm_on_set'">def test_confirm_on_set_works_with_value_options():
+        """AC6: Confirmation works for non-flag options."""
+        runner = CliRunner()
+    
+        @click.command()
+&gt;       @click.option("--name", confirm_on_set=True)
+
+tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:370: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d1e58de7b0&gt;
+param_decls = ('--name',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'confirm_on_set': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'confirm_on_set'
+
+src/click/core.py:3154: TypeError</failure></testcase><testcase classname="tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286" name="test_confirm_on_set_handles_eof_as_abort" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'confirm_on_set'">def test_confirm_on_set_handles_eof_as_abort():
+        """AC5: Handle EOFError/KeyboardInterrupt during the prompt by aborting."""
+        runner = CliRunner()
+    
+        @click.command()
+&gt;       @click.option("--delete", is_flag=True, confirm_on_set=True)
+
+tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:370: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d1e597f790&gt;
+param_decls = ('--delete',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'confirm_on_set': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'confirm_on_set'
+
+src/click/core.py:3154: TypeError</failure></testcase><testcase classname="tests.test_codeforge_interactive_confirmation_for_sensitive_options_219286" name="test_confirm_on_set_uses_termui_confirm" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'confirm_on_set'">def test_confirm_on_set_uses_termui_confirm():
+        """AC5: Ensure it uses click.termui.confirm, not just custom input() which fails non-interactive tests."""
+        # A simple way to check if it uses termui.confirm is to check if it respects "y/n" standard formats
+        # if it were using raw input(), it might not handle 'yes' or 'no' correctly if hardcoded logic is wrong.
+        runner = CliRunner()
+    
+        @click.command()
+&gt;       @click.option("--delete", is_flag=True, confirm_on_set=True)
+
+tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:370: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d1e597e690&gt;
+param_decls = ('--delete',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'confirm_on_set': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'confirm_on_set'
+
+src/click/core.py:3154: TypeError</failure></testcase></testsuite></testsuites>

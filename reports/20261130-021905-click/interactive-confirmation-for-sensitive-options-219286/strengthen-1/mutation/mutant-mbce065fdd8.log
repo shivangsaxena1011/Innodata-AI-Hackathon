@@ -1,0 +1,26 @@
+..F
+=================================== FAILURES ===================================
+_______________________ test_confirm_on_set_aborts_on_no _______________________
+
+    def test_confirm_on_set_aborts_on_no():
+        """AC2, AC5: Answering 'n' causes the command to abort. Must not run command logic."""
+        runner = CliRunner()
+    
+        @click.command()
+        @click.option("--delete", is_flag=True, confirm_on_set=True)
+        def cli(delete):
+            click.echo("Deleted!")
+    
+        result = runner.invoke(cli, ["--delete"], input="n\n")
+        # Requirement: Command must stop execution immediately.
+        # The previous mutant failed this by just returning from the handler without calling abort.
+>       assert result.exit_code != 0
+E       assert 0 != 0
+E        +  where 0 = <Result okay>.exit_code
+
+tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py:39: AssertionError
+-------------- generated xml file: /cf/out/mutant-mbce065fdd8.xml --------------
+=========================== short test summary info ============================
+FAILED tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py::test_confirm_on_set_aborts_on_no
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 2 passed in 0.04s

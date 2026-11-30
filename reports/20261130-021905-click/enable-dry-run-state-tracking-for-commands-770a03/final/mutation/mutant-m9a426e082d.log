@@ -1,0 +1,40 @@
+F
+=================================== FAILURES ===================================
+___________________________ test_dry_run_help_output ___________________________
+
+    def test_dry_run_help_output():
+        @click.command()
+>       @dry_run_option()
+
+tests/test_codeforge_enable_dry_run_state_tracking_for_commands_770a03.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:385: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+src/click/core.py:3224: in __init__
+    self._validate(prompt, deprecated)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Option dry_run>, prompt = False, deprecated = False
+
+    def _validate(self, prompt: bool | str, deprecated: bool | str) -> None:
+        """Raise :class:`TypeError` / :class:`ValueError` on illegal kwarg combinations.
+    
+        Called once, after every other attribute has been assigned, so each check can
+        read the final state.
+        """
+        if not __debug__:
+            return
+        if deprecated and prompt:
+            raise ValueError("`deprecated` options cannot use `prompt`.")
+        if self.nargs == -1:
+            raise TypeError("nargs=-1 is not supported for options.")
+        if not self.is_bool_flag and self.secondary_opts:
+>           raise TypeError("Secondary flag is not valid for non-boolean flag.")
+E           TypeError: Secondary flag is not valid for non-boolean flag.
+
+src/click/core.py:3357: TypeError
+-------------- generated xml file: /cf/out/mutant-m9a426e082d.xml --------------
+=========================== short test summary info ============================
+FAILED tests/test_codeforge_enable_dry_run_state_tracking_for_commands_770a03.py::test_dry_run_help_output
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.08s

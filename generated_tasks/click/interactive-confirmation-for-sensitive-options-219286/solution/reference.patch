@@ -1,0 +1,41 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2956,6 +2956,14 @@
+                 )
+                 echo(style(message, fg="red"), err=True)
+ 
++            if (
++                isinstance(self, Option)
++                and self.confirm_on_set
++                and source == ParameterSource.COMMANDLINE
++            ):
++                if not confirm(_("Are you sure you want to use {name!r}?").format(name=self.spec)):
++                    ctx.abort()
++
+             # Process the value through the parameter's type.
+             try:
+                 value = self.process_value(ctx, value)
+@@ -3117,6 +3125,7 @@
+     prompt_required: bool
+     hide_input: bool
+     hidden: bool
++    confirm_on_set: bool
+ 
+     _flag_needs_value: bool
+     is_flag: bool
+@@ -3149,6 +3158,7 @@
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        confirm_on_set: bool = False,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3172,6 +3182,7 @@
+         else:
+             prompt_text = prompt
+ 
++        self.confirm_on_set = confirm_on_set
+         self.prompt = prompt_text
+         self.confirmation_prompt = confirmation_prompt
+         self.prompt_required = prompt_required

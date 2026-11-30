@@ -1,0 +1,86 @@
+{
+  "generated_at": "2026-11-30T02:35:04.390473+00:00",
+  "repository": "click",
+  "starting_commit_sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "environment_image": "codeforge-pkg/click:f1c850ec0da6f210",
+  "tasks": [
+    {
+      "index": 0,
+      "task_id": "enable-dry-run-state-tracking-for-commands-770a03",
+      "title": "Enable dry-run state tracking for commands",
+      "archetype": "state_machine",
+      "repository": "click",
+      "starting_commit_sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+    },
+    {
+      "index": 1,
+      "task_id": "interactive-confirmation-for-sensitive-options-219286",
+      "title": "Interactive confirmation for sensitive options",
+      "archetype": "component_interaction",
+      "repository": "click",
+      "starting_commit_sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+    }
+  ],
+  "matrix": [
+    [
+      "pass",
+      "fail"
+    ],
+    [
+      "fail",
+      "pass"
+    ]
+  ],
+  "cells": [
+    {
+      "tests_of": "enable-dry-run-state-tracking-for-commands-770a03",
+      "reference_of": "enable-dry-run-state-tracking-for-commands-770a03",
+      "same_repository": true,
+      "environment_image": "codeforge-pkg/click:f1c850ec0da6f210",
+      "result": "pass",
+      "passed": 9,
+      "failed": 0,
+      "errors": 0,
+      "expected": "pass"
+    },
+    {
+      "tests_of": "enable-dry-run-state-tracking-for-commands-770a03",
+      "reference_of": "interactive-confirmation-for-sensitive-options-219286",
+      "same_repository": true,
+      "environment_image": "codeforge-pkg/click:f1c850ec0da6f210",
+      "result": "fail",
+      "passed": 0,
+      "failed": 0,
+      "errors": 1,
+      "expected": "fail"
+    },
+    {
+      "tests_of": "interactive-confirmation-for-sensitive-options-219286",
+      "reference_of": "enable-dry-run-state-tracking-for-commands-770a03",
+      "same_repository": true,
+      "environment_image": "codeforge-pkg/click:f1c850ec0da6f210",
+      "result": "fail",
+      "passed": 0,
+      "failed": 8,
+      "errors": 0,
+      "expected": "fail"
+    },
+    {
+      "tests_of": "interactive-confirmation-for-sensitive-options-219286",
+      "reference_of": "interactive-confirmation-for-sensitive-options-219286",
+      "same_repository": true,
+      "environment_image": "codeforge-pkg/click:f1c850ec0da6f210",
+      "result": "pass",
+      "passed": 8,
+      "failed": 0,
+      "errors": 0,
+      "expected": "pass"
+    }
+  ],
+  "diagonal_pass": "2/2",
+  "off_diagonal_fail": "2/2",
+  "same_repository_off_diagonal_fail": "2/2",
+  "cross_repository_off_diagonal_fail": "0/0",
+  "all_expectations_met": true,
+  "note": "Computed only from the shipped Harbor packages: tests from tests/feature, reference files decoded from solution/solve.sh, environment from environment/. Row i runs in task i's own environment. Same-repository cells measure behavioural discrimination; cross-repository cells only show that a task's tests still fail when another repository's reference is applied."
+}

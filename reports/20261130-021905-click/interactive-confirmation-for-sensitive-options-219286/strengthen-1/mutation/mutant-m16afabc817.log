@@ -1,0 +1,24 @@
+...F
+=================================== FAILURES ===================================
+______________ test_confirm_on_set_not_triggered_if_option_absent ______________
+
+    def test_confirm_on_set_not_triggered_if_option_absent():
+        """AC4: No prompt if option not provided."""
+        runner = CliRunner()
+    
+        @click.command()
+        @click.option("--delete", is_flag=True, confirm_on_set=True)
+        def cli(delete):
+            click.echo("Normal execution")
+    
+        result = runner.invoke(cli, [])
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py:52: AssertionError
+-------------- generated xml file: /cf/out/mutant-m16afabc817.xml --------------
+=========================== short test summary info ============================
+FAILED tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py::test_confirm_on_set_not_triggered_if_option_absent
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 3 passed in 0.03s

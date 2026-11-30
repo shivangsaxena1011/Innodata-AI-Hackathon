@@ -1,0 +1,43 @@
+schema_version = "1.4"
+source = "codeforge-ai 0.1.0"
+artifacts = [{ source = "/app", exclude = ["__pycache__", ".pytest_cache", "*.pyc", "*.egg-info"] }]
+
+[task]
+name = "codeforge/interactive-confirmation-for-sensitive-options-219286"
+version = "1.0.0"
+description = "Introduce a new 'confirm_on_set' attribute to the Option class that triggers a terminal confirmation prompt when the option is provided, preventing accidental execution of destructive commands."
+authors = [{ name = "Team TECH TITAN: Shivang Saxena, Rani Malviya" }]
+keywords = ["codeforge", "feature-development", "component_interaction", "python"]
+
+[metadata]
+author_name = "Team TECH TITAN"
+author_email = "unknown"
+difficulty = "medium"
+category = "software_engineering"
+tags = ["feature-development", "component_interaction", "python"]
+expert_time_estimate_min = 240.0
+junior_time_estimate_min = 480.0
+repository_name = "click"
+repository_url = "https://github.com/pallets/click"
+starting_commit_sha = "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+language = "python"
+test_framework = "pytest"
+archetype = "component_interaction"
+codeforge_version = "0.1.0"
+validity_score = 98.1
+validation_status = "valid"
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 2
+memory_mb = 4096

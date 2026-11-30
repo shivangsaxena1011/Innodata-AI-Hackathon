@@ -1,0 +1,26 @@
+.......F
+=================================== FAILURES ===================================
+___________________ test_confirm_on_set_uses_termui_confirm ____________________
+
+    def test_confirm_on_set_uses_termui_confirm():
+        """AC5: Ensure it uses click.termui.confirm, not just custom input() which fails non-interactive tests."""
+        # A simple way to check if it uses termui.confirm is to check if it respects "y/n" standard formats
+        # if it were using raw input(), it might not handle 'yes' or 'no' correctly if hardcoded logic is wrong.
+        runner = CliRunner()
+    
+        @click.command()
+        @click.option("--delete", is_flag=True, confirm_on_set=True)
+        def cli(delete):
+            click.echo("Deleted!")
+    
+        result = runner.invoke(cli, ["--delete"], input="yes\n")
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py:111: AssertionError
+------------------ generated xml file: /cf/out/mutant-s4.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_codeforge_interactive_confirmation_for_sensitive_options_219286.py::test_confirm_on_set_uses_termui_confirm
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 7 passed in 0.03s
