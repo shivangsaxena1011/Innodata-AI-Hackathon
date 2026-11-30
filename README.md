@@ -7,6 +7,8 @@
 **Track 1: Coding Task Factory**  
 *Built with precision by Team **TECH TITAN** (Shivang Saxena & Rani Malviya)*
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-codeforge--ai--dashboard.onrender.com-38bdf8?style=for-the-badge&logo=render&logoColor=white)](https://codeforge-ai-dashboard.onrender.com)
+
 [![Innodata AI Hackathon](https://img.shields.io/badge/Innodata%20Hackathon-Track%201%3A%20Coding%20Task%20Factory-blue.svg)](https://hack2skill.com/event/innodata)
 [![Target Framework](https://img.shields.io/badge/Benchmark%20Target-Harbor%200.26.0-purple.svg)](https://www.harborframework.com/)
 [![Designated Repo](https://img.shields.io/badge/Designated%20Repo-pallets%2Fclick%20%40%2008b803c-28a745.svg)](https://github.com/pallets/click)
@@ -173,7 +175,9 @@ A common flaw in benchmark generation is feature overlap, where tests pass on ar
 
 ## 🖥️ Interactive Web Dashboard & Control Center
 
-CodeForge AI includes a production-grade, zero-dependency web dashboard built with FastAPI and modern Vanilla JavaScript, delivering visual real-time control over the task factory:
+CodeForge AI includes a production-grade, mobile-optimised web dashboard built with FastAPI and modern Vanilla JavaScript, delivering visual real-time control over the task factory:
+
+> **🌐 Live deployment:** [https://codeforge-ai-dashboard.onrender.com](https://codeforge-ai-dashboard.onrender.com)
 
 <div align="center">
   <img src="docs/assets/dashboard_overview.png" alt="CodeForge AI Control Dashboard" width="850" />
@@ -181,10 +185,18 @@ CodeForge AI includes a production-grade, zero-dependency web dashboard built wi
 
 ### Key Capabilities:
 - **Repository Profiler**: Live AST symbol hierarchy browser, PageRank extension point ranking, and language detection.
-- **Live Task Forge**: Trigger real-time task generation with granular pipeline event streaming.
+- **Live Task Forge**: Trigger real-time task generation with granular pipeline event streaming and progress bar.
 - **5-Gate Visualizer**: Direct visibility into RED, GREEN, REGRESSION, STABILITY, and MUTATION outputs with raw terminal logs.
 - **Task Inspector**: Side-by-side inspection of requirements, interface contracts, reference git patches, and test traceability matrices.
 - **Harbor Bundle Downloader**: Single-click export of standardized Harbor task archives ready for deployment to evaluation clusters.
+
+### UI / UX Highlights (v2 redesign):
+- **Mobile-first responsive layout** — works cleanly on any screen from 320 px phones to wide desktop monitors.
+- **Responsive navbar** — inline links on wide viewports; native `popover` hamburger menu on mobile (Popover API, no JS framework).
+- **Native `<dialog>` drawer** — task detail panel uses the browser's built-in modal (`showModal()`) for proper focus trapping, Escape-to-close, and backdrop click dismiss.
+- **Progressive disclosure** — forge form is concise; pipeline progress, candidates, and console log appear only when a run starts.
+- **Safe-area & notch support** — padded with `env(safe-area-inset-*)` for edge-to-edge iOS/Android displays.
+- **Accessibility** — explicit `<label for>`, `aria-live` on dynamic panels, keyboard-navigable task cards (`role="button"`, Space/Enter activation), and `prefers-reduced-motion` guard.
 
 ---
 
@@ -224,6 +236,26 @@ CodeForge AI provides immediate, tangible value across the AI software engineeri
 2. **Pre-Deployment Agent Evaluation**: Allows enterprises to evaluate whether commercial coding agents (Claude 3.7 Sonnet, OpenAI o3-mini, Gemini Code Assist) can safely write production code within their proprietary codebases before granting repository access.
 3. **Data Synthesis for Code Models**: Generates high-quality, verified instruction-solution-test triplets to train the next generation of code synthesis models.
 4. **Zero Marginal Infrastructure Cost**: Operates deterministically on free-tier LLM rotations or local offline weights with disk-backed cache replay.
+
+---
+
+## 📋 Changelog
+
+### v2 — 2026-11-30 · Frontend Redesign & Mobile Optimisation
+
+**Dashboard UI** (`src/codeforge/web/static/`):
+
+| File | Changes |
+|---|---|
+| `index.html` | Semantic HTML5 rewrite — `<dialog>` drawer, Popover API navbar, `<dl>` stats, `aria-live` forge panel, `aria-label` throughout |
+| `styles.css` | Mobile-first CSS rewrite — `dvh`/`dvw`, `clamp()` fluid type, `env(safe-area-inset-*)`, `44 px` coarse-pointer targets, iOS zoom fix, `scrollbar-gutter: stable`, `overscroll-behavior: contain` |
+| `app.js` | Responsive navbar via `ResizeObserver` + `popover` toggle; `<dialog>.showModal()` / `.close()` drawer; null-safe guards on all API responses; accessible task cards (Space/Enter keyboard activation) |
+
+**Bug fixes:**
+- Guarded `s.llm` before property access in `loadStatus()` (crash when partial `/api/status` payload)
+- Guarded `e.ts` / `e.stage` before `.slice()` / `.padEnd()` in `applyEvent()` (crash on malformed SSE)
+- Guarded `m.reference`, `t.feature_tests`, `x.criteria`, `t.diff`, `t.task_toml`, `sem?.outcomes`, `mut?.outcomes` in `renderTab()` (crash when task manifest has optional fields missing)
+- Fixed horizontal overflow on 320 px mobile (`minmax(300px,1fr)` → `minmax(min(100%,300px),1fr)`)
 
 ---
 
