@@ -237,11 +237,15 @@ class Pipeline:
             dirty_policy: DirtyPolicy = DirtyPolicy.REFUSE, harbor: bool = True,
             run_id: str | None = None) -> dict:
         started = datetime.now(UTC).isoformat()
-        summary: dict = {"codeforge_version": __version__, "started_at": started,
-                         "status": "running", "tasks": [], "accepted": 0, "rejected": 0}
+        repo_slug = (source or "sample").rstrip("/").split("/")[-1].removesuffix(".git") or "run"
+        effective_run_id = run_id or ev.new_run_id(repo_slug)
+        summary: dict = {"codeforge_version": __version__, "run_id": effective_run_id,
+                         "started_at": started, "status": "running",
+                         "repository": {"url": source or "sample"},
+                         "tasks": [], "accepted": 0, "rejected": 0}
         ctx: RepoContext | None = None
         try:
-            ctx = self.prepare(source, ref, dirty_policy, run_id)
+            ctx = self.prepare(source, ref, dirty_policy, effective_run_id)
             summary["run_id"] = ctx.run_id
             summary["repository"] = {"name": ctx.profile.repository_name,
                                      "url": ctx.profile.repository_url,
@@ -301,10 +305,11 @@ class Pipeline:
         finally:
             summary["finished_at"] = datetime.now(UTC).isoformat()
             summary["llm_usage"] = self.llm.usage.as_dict()
-            if ctx:
-                ev.write_json(ctx.run_dir / "summary.json", summary)
-                from codeforge.reporting.html_report import write_html_report
-                write_html_report(ctx.run_dir, summary)
+            report_dir = ctx.run_dir if ctx else (self.s.reports_dir / effective_run_id)
+            report_dir.mkdir(parents=True, exist_ok=True)
+            ev.write_json(report_dir / "summary.json", summary)
+            from codeforge.reporting.html_report import write_html_report
+            write_html_report(report_dir, summary)
         self.emit("run", summary["status"], f"{summary['accepted']} valid task(s), "
                   f"{summary['rejected']} rejected", run_id=summary.get("run_id"))
         return summary

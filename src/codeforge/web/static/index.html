@@ -79,6 +79,8 @@
       </div>
 
       <form class="panel forge-form" id="forge-form" aria-label="Forge task configuration">
+        <div class="env-notice hidden" id="env-notice" role="status" aria-live="polite"></div>
+
         <div class="form-grid">
           <div class="field field-repo">
             <label for="repo">Repository</label>
@@ -94,6 +96,11 @@
               spellcheck="false"
               required
             >
+            <div class="presets" aria-label="Quick repository presets">
+              <span class="sub">Try:</span>
+              <button type="button" class="chip preset-chip" data-preset-repo="sample" data-preset-ref="">sample (shopcart)</button>
+              <button type="button" class="chip preset-chip" data-preset-repo="https://github.com/pallets/click" data-preset-ref="08b803cf32ceb2ae6a772c62d5da42757a897d44">pallets/click (Hackathon Repo)</button>
+            </div>
           </div>
 
           <div class="field field-ref">

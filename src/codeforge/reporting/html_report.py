@@ -41,6 +41,12 @@ def write_html_report(run_dir: Path, summary: dict) -> Path:
         mtable = (f"<h3>Cross-task discrimination matrix</h3><table>"
                   f"<tr><th></th>{head}</tr>{body}</table><p class='muted'>Off-diagonal "
                   f"failing: {matrix['off_diagonal_fail']}/{matrix['off_diagonal_total']}</p>")
+    err_html = ""
+    if summary.get("error"):
+        err_html = (f'<section class="card" style="border-color:#ef444455">'
+                    f'<h3 style="margin-top:0;color:#fca5a5">Failure details</h3>'
+                    f'<pre style="white-space:pre-wrap;color:#fecdd3;margin:0">'
+                    f'{e(str(summary["error"]))}</pre></section>')
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CodeForge Run Report</title><style>
@@ -61,6 +67,7 @@ Commit <code>{e(str(repo.get('commit', '')))}</code> · {e(str(repo.get('languag
 rejected <b>{summary.get('rejected')}</b> · distinct archetypes
 <b>{var.get('distinct_archetypes', 0)}</b> · diversity score
 <b>{var.get('diversity_score')}</b></p>{mtable}</section>
+{err_html}
 {''.join(rows)}
 <p class="muted">Every status above comes from executed tests and Harbor trials.
 See summary.json and each task's validation.json for raw evidence.</p></main></body></html>"""

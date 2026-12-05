@@ -94,6 +94,26 @@ async function loadStatus() {
     set("harbor", !!s.harbor, s.harbor ? `Harbor ${s.harbor}` : "Harbor CLI not found");
     const llmOk = !!(s.llm && (s.llm.gemini_key_present || s.llm.ollama_installed));
     set("llm", llmOk, s.llm ? `${s.llm.model} (free tier${s.llm.ollama_installed ? ", Ollama fallback" : ""})` : "Model status unavailable");
+
+    const notice = $("#env-notice");
+    const forgeBtn = $("#forge-btn");
+    if (notice && forgeBtn) {
+      if (!s.docker) {
+        notice.innerHTML = '<strong>Cloud Preview Mode (No Docker Daemon)</strong> &mdash; Tree-sitter AST analysis (<code>Analyze repo</code>) and inspection/download of the 7 pre-validated Harbor tasks below are live. Full containerized task generation requires a local Docker engine (<code>codeforge serve</code>).';
+        notice.classList.remove("hidden");
+        forgeBtn.disabled = true;
+        forgeBtn.title = "Docker Engine required to build & verify sandboxes (run locally via `codeforge serve`)";
+      } else if (!llmOk) {
+        notice.innerHTML = '<strong>Model Key Not Configured</strong> &mdash; Set <code>GEMINI_API_KEY</code> or start Ollama locally to generate new tasks. Repository AST analysis and task inspection remain active.';
+        notice.classList.remove("hidden");
+        forgeBtn.disabled = true;
+        forgeBtn.title = "Set GEMINI_API_KEY or install Ollama to enable task synthesis";
+      } else {
+        notice.classList.add("hidden");
+        forgeBtn.disabled = false;
+        forgeBtn.title = "";
+      }
+    }
   } catch { /* status is cosmetic */ }
 }
 
@@ -256,7 +276,7 @@ async function forge(ev) {
         } else {
           $("#live-stage").textContent = `Run ${r.status}.`;
         }
-        if (r.summary) appendRunLinks(run_id, r.summary);
+        if (r.summary) appendRunLinks(run_id, r.summary, r.has_report !== false);
         await loadTasks();
         break;
       }
@@ -273,10 +293,13 @@ async function forge(ev) {
   }
 }
 
-function appendRunLinks(runId, s) {
+function appendRunLinks(runId, s, hasReport = true) {
+  const link = hasReport
+    ? `  <a href="/api/runs/${esc(runId)}/report" target="_blank" style="color:var(--accent)">open evidence report \u2197</a>`
+    : "";
   $("#console").insertAdjacentHTML(
     "beforeend",
-    `<span class="ok">run ${esc(s.status)}: ${s.accepted} valid, ${s.rejected} rejected</span>  <a href="/api/runs/${esc(runId)}/report" target="_blank" style="color:var(--accent)">open evidence report \u2197</a>\n`
+    `<span class="ok">run ${esc(s.status)}: ${s.accepted} valid, ${s.rejected} rejected</span>${link}\n`
   );
 }
 
@@ -422,6 +445,12 @@ document.addEventListener("DOMContentLoaded", () => {
   loadTasks();
   $("#analyze-btn").addEventListener("click", analyze);
   $("#forge-form").addEventListener("submit", forge);
+  $$("[data-preset-repo]").forEach((el) => {
+    el.addEventListener("click", () => {
+      $("#repo").value = el.dataset.presetRepo || "sample";
+      $("#ref").value = el.dataset.presetRef || "";
+    });
+  });
   $$("[data-close]").forEach((el) => el.addEventListener("click", closeDrawer));
   $("#drawer").addEventListener("click", (e) => {
     if (e.target === e.currentTarget) closeDrawer();

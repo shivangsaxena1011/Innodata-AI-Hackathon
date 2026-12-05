@@ -155,7 +155,16 @@ def _run_worker(run_id: str, req: RunRequest) -> None:
 
 @app.post("/api/runs")
 def start_run(req: RunRequest) -> dict:
+    from codeforge.environment.docker_builder import DockerSandbox
+
     req.repo = _validate_repo(req.repo)
+    if not DockerSandbox().version():
+        raise HTTPException(
+            503,
+            "Docker engine is not reachable on this host. Containerized task forging requires "
+            "Docker (run locally with `codeforge serve`); repository AST analysis and validated "
+            "task inspection remain active.",
+        )
     if not _lock.acquire(blocking=False):
         raise HTTPException(409, "a run is already in progress (one at a time keeps Docker "
                                  "and the free model quota healthy)")
@@ -181,11 +190,13 @@ def list_runs() -> list[dict]:
 @app.get("/api/runs/{run_id}")
 def get_run(run_id: str, since: int = 0) -> dict:
     run_id = _safe(run_id)
+    run_dir = get_settings().reports_dir / run_id
+    has_report = (run_dir / "report.html").exists()
     if run_id in _runs:
         r = _runs[run_id]
         return {"run_id": run_id, "status": r["status"], "events": r["events"][since:],
-                "next": len(r["events"]), "summary": r.get("summary"), "error": r.get("error")}
-    run_dir = get_settings().reports_dir / run_id
+                "next": len(r["events"]), "summary": r.get("summary"),
+                "error": r.get("error"), "has_report": has_report}
     if not (run_dir / "summary.json").exists():
         raise HTTPException(404, "run not found")
     events = []
@@ -194,7 +205,7 @@ def get_run(run_id: str, since: int = 0) -> dict:
             encoding="utf-8").splitlines() if line.strip()]
     summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
     return {"run_id": run_id, "status": summary.get("status"), "events": events[since:],
-            "next": len(events), "summary": summary}
+            "next": len(events), "summary": summary, "has_report": has_report}
 
 
 @app.get("/api/runs/{run_id}/report", response_class=HTMLResponse)

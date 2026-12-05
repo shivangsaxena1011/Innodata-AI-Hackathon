@@ -17,6 +17,8 @@ def test_index_page(client):
     assert "CodeForge AI" in res.text
     assert "styles.css" in res.text
     assert "app.js" in res.text
+    assert "env-notice" in res.text
+    assert "data-preset-repo" in res.text
 
 
 def test_status_endpoint(client):
@@ -89,3 +91,51 @@ def test_run_not_found(client):
 def test_invalid_identifier(client):
     res = client.get("/api/runs/../../etc/passwd")
     assert res.status_code in (400, 404)
+
+
+def test_start_run_returns_503_when_docker_unavailable(client, monkeypatch):
+    from codeforge.environment.docker_builder import DockerSandbox
+
+    monkeypatch.setattr(DockerSandbox, "version", lambda self: None)
+    res = client.post("/api/runs", json={"repo": "sample", "tasks": 1})
+    assert res.status_code == 503
+    assert "Docker engine is not reachable" in res.json()["detail"]
+
+
+def test_pipeline_run_writes_report_when_prepare_fails(tmp_path, monkeypatch):
+    from codeforge.config import Settings
+    from codeforge.environment.docker_builder import DockerSandbox, DockerUnavailable
+    from codeforge.pipeline import Pipeline
+
+    s = Settings(
+        workspace_dir=tmp_path / "ws",
+        output_dir=tmp_path / "out",
+        reports_dir=tmp_path / "reports",
+        cache_dir=tmp_path / "cache",
+    )
+    monkeypatch.setattr(
+        DockerSandbox,
+        "require",
+        lambda self: (_ for _ in ()).throw(DockerUnavailable("Docker missing")),
+    )
+    pipe = Pipeline(s)
+    summary = pipe.run("sample", n_tasks=1, run_id="failed-prepare-test")
+    assert summary["status"] == "failed"
+    assert "DockerUnavailable" in summary["error"]
+    report_dir = s.reports_dir / "failed-prepare-test"
+    assert (report_dir / "summary.json").exists()
+    assert (report_dir / "report.html").exists()
+    html_text = (report_dir / "report.html").read_text(encoding="utf-8")
+    assert "Failure details" in html_text
+    assert "DockerUnavailable" in html_text
+
+
+def test_analyze_sample_endpoint(client):
+    res = client.post("/api/analyze", json={"repo": "sample"})
+    assert res.status_code == 200
+    data = res.json()
+    assert data["name"] == "shopcart"
+    assert data["is_sample"] is True
+    assert data["supported"] is True
+    assert data["files"] > 0
+    assert data["symbols"] > 0
