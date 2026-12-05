@@ -240,12 +240,13 @@ function applyEvent(e) {
 
 async function forge(ev) {
   ev.preventDefault();
+  const btn = $("#forge-btn");
+  if (btn?.disabled) return;
   const repoInput = $("#repo");
   if (!repoInput.value.trim()) {
     repoInput.focus();
     return;
   }
-  const btn = $("#forge-btn");
   btn.disabled = true;
   btn.textContent = "Forging\u2026";
   $("#live").classList.remove("hidden");
@@ -404,7 +405,7 @@ function renderTab(tab) {
         <div><small>Status</small><b><span class="badge ${esc(v.status)}">${esc(v.status)}</span></b></div>
         <div><small>Validity score</small><b>${esc(v.validity_score)}</b></div>
         <div><small>Changed-line coverage</small><b>${v.coverage && v.coverage.percent != null ? v.coverage.percent + "%" : "n/a"}</b></div>
-        <div><small>Harbor oracle / nop</small><b>${val.harbor_validation ? `${val.harbor_validation.oracle.reward} / ${val.harbor_validation.nop.reward}` : "n/a"}</b></div>
+        <div><small>Harbor oracle / nop</small><b>${val.harbor_validation ? `${val.harbor_validation.oracle?.reward ?? "n/a"} / ${val.harbor_validation.nop?.reward ?? "n/a"}` : "n/a"}</b></div>
       </div>
       <div class="bars">${bar("Diff-scoped AST mutation score", v.mutation_score)}${bar("Semantic (LLM) mutants caught", v.semantic_mutant_score)}</div>
       <h4>Gates</h4>${(v.gates || []).map((g) => `<div class="gate-row"><b>${esc((g.gate || "").replace(/_/g, " "))}</b><span class="badge ${esc(g.status)}">${esc(g.status)}</span><span>${esc(g.summary)}</span></div>`).join("")}
@@ -425,7 +426,7 @@ async function openTask(repo, id) {
   const m = current.manifest;
   $("#drawer-title").textContent = m.title;
   $("#drawer-arch").textContent = (m.archetype || "").replace(/_/g, " ");
-  $("#drawer-commit").textContent = `${m.repository.name} @ ${m.repository.starting_commit_sha}`;
+  $("#drawer-commit").textContent = `${m.repository?.name || repo} @ ${m.repository?.starting_commit_sha || ""}`;
   $("#drawer-download").href = `/api/tasks/${encodeURIComponent(repo)}/${encodeURIComponent(id)}/download`;
   const dlg = $("#drawer");
   if (!dlg.open) dlg.showModal();

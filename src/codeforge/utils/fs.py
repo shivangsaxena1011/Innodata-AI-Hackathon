@@ -85,11 +85,19 @@ def rmtree(path: Path) -> None:
 
 
 def zip_dir(src: Path, dest_zip: Path) -> Path:
+    import uuid
+
     dest_zip.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(dest_zip, "w", zipfile.ZIP_DEFLATED) as zf:
-        for file in sorted(src.rglob("*")):
-            if file.is_file():
-                zf.write(file, Path(src.name) / file.relative_to(src))
+    tmp_zip = dest_zip.with_name(f".{dest_zip.name}.{uuid.uuid4().hex[:8]}.tmp")
+    try:
+        with zipfile.ZipFile(tmp_zip, "w", zipfile.ZIP_DEFLATED) as zf:
+            for file in sorted(src.rglob("*")):
+                if file.is_file():
+                    zf.write(file, Path(src.name) / file.relative_to(src))
+        os.replace(tmp_zip, dest_zip)
+    finally:
+        if tmp_zip.exists():
+            tmp_zip.unlink(missing_ok=True)
     return dest_zip
 
 

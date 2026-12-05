@@ -139,3 +139,44 @@ def test_analyze_sample_endpoint(client):
     assert data["supported"] is True
     assert data["files"] > 0
     assert data["symbols"] > 0
+
+
+def test_list_tasks_skips_corrupt_manifest(client, tmp_path, monkeypatch):
+    import json
+
+    from codeforge.config import Settings
+    from codeforge.web import server as srv
+
+    bad_dir = tmp_path / "out" / "demo" / "broken-task"
+    bad_dir.mkdir(parents=True)
+    (bad_dir / "task_manifest.json").write_text("{not valid json", encoding="utf-8")
+
+    good_dir = tmp_path / "out" / "demo" / "ok-task"
+    good_dir.mkdir(parents=True)
+    (good_dir / "task_manifest.json").write_text(
+        json.dumps({"title": "Ok Task", "archetype": "business_rule"}),
+        encoding="utf-8",
+    )
+
+    monkeypatch.setattr(srv, "get_settings", lambda: Settings(output_dir=tmp_path / "out"))
+    res = client.get("/api/tasks")
+    assert res.status_code == 200
+    items = res.json()
+    assert len(items) == 1
+    assert items[0]["task_id"] == "ok-task"
+
+
+def test_zip_dir_is_atomic(tmp_path):
+    import zipfile
+
+    from codeforge.utils import fs
+
+    src = tmp_path / "pkg"
+    src.mkdir()
+    (src / "a.txt").write_text("hello", encoding="utf-8")
+    dest = tmp_path / "out.zip"
+    fs.zip_dir(src, dest)
+    assert dest.exists()
+    with zipfile.ZipFile(dest) as zf:
+        assert zf.namelist() == ["pkg/a.txt"]
+    assert not list(tmp_path.glob("*.tmp"))

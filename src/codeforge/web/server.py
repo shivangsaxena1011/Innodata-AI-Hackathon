@@ -42,6 +42,7 @@ app.add_middleware(
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 _lock = threading.Lock()
+_analyze_lock = threading.Lock()
 _runs: dict[str, dict] = {}
 
 
@@ -103,10 +104,12 @@ def analyze(req: AnalyzeRequest) -> dict:
     from codeforge.repository.repository_profiler import profile_repository
 
     s = get_settings()
-    source = resolve_source(_validate_repo(req.repo), s.workspace_dir)
+    repo_arg = _validate_repo(req.repo)
     try:
-        co = git_manager.checkout(source, s.workspace_dir, req.ref, max_repo_mb=s.max_repo_mb)
-        p = profile_repository(co, cache_dir=s.cache_dir)
+        with _analyze_lock:
+            source = resolve_source(repo_arg, s.workspace_dir)
+            co = git_manager.checkout(source, s.workspace_dir, req.ref, max_repo_mb=s.max_repo_mb)
+            p = profile_repository(co, cache_dir=s.cache_dir)
     except Exception as exc:  # surfaced to the UI as a readable error
         raise HTTPException(400, f"{type(exc).__name__}: {exc}") from exc
     rm = p.repository_map
@@ -227,12 +230,16 @@ def _task_dirs() -> list[Path]:
 def list_tasks() -> list[dict]:
     tasks = []
     for d in _task_dirs():
-        m = json.loads((d / "task_manifest.json").read_text(encoding="utf-8"))
-        v = m.get("validation", {})
+        try:
+            m = json.loads((d / "task_manifest.json").read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        v = m.get("validation") or {}
+        repo_meta = m.get("repository") or {}
         tasks.append({
-            "repo": d.parent.name, "task_id": d.name, "title": m.get("title"),
-            "archetype": m.get("archetype"), "commit": m["repository"]["starting_commit_sha"],
-            "language": m["repository"]["language"], "status": v.get("status"),
+            "repo": d.parent.name, "task_id": d.name, "title": m.get("title", d.name),
+            "archetype": m.get("archetype", ""), "commit": repo_meta.get("starting_commit_sha", ""),
+            "language": repo_meta.get("language", ""), "status": v.get("status"),
             "score": v.get("validity_score"), "mutation_score": v.get("mutation_score"),
             "semantic_mutant_score": v.get("semantic_mutant_score"),
             "gates": v.get("gates", []), "generated_at": m.get("generated_at"),

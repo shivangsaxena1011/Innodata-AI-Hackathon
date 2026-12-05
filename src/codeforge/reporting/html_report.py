@@ -22,13 +22,16 @@ def write_html_report(run_dir: Path, summary: dict) -> Path:
     repo = summary.get("repository") or {}
     rows = []
     for t in summary.get("tasks", []):
-        gates = "".join(f"<li>{_badge(g['status'])} <b>{e(g['gate'])}</b> — {e(g['summary'])}"
-                        f"</li>" for g in t.get("gates", []))
+        gates = "".join(f"<li>{_badge(g.get('status', ''))} <b>{e(g.get('gate', ''))}</b> — "
+                        f"{e(g.get('summary', ''))}</li>" for g in t.get("gates", []))
         reasons = "".join(f"<li>{e(r)}</li>" for r in t.get("reasons", []))
-        rows.append(f"""<section class="card"><h2>{e(t['title'])} {_badge(t['status'])}</h2>
-<p class="muted">{e(t['task_id'])} · {e(t['archetype'])} · validity score
+        rows.append(
+            f"""<section class="card"><h2>{e(t.get('title', ''))} """
+            f"""{_badge(t.get('status', ''))}</h2>
+<p class="muted">{e(t.get('task_id', ''))} · {e(t.get('archetype', ''))} · validity score
 <b>{t.get('score')}</b></p><ul class="gates">{gates}</ul>
-{'<h3>Rejection reasons</h3><ul>' + reasons + '</ul>' if reasons else ''}</section>""")
+{'<h3>Rejection reasons</h3><ul>' + reasons + '</ul>' if reasons else ''}</section>"""
+        )
     var = summary.get("variation") or {}
     matrix = summary.get("discrimination_matrix")
     mtable = ""
